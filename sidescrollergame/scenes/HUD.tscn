@@ -1,0 +1,36 @@
+[gd_scene load_steps=3 format=3 uid="uid://gw52hu6u3l8p"]
+
+[ext_resource type="Script" uid="uid://dtf7fccaj73vm" path="res://control.gd" id="1_qpvh6"]
+[ext_resource type="PackedScene" path="res://scenes/debug/Debug_Heart.tscn" id="2_fls4u"]
+
+[node name="HUD" type="Control" groups=["HUD"]]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qpvh6")
+
+[node name="Heart_Container" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -543.0
+offset_bottom = -463.0
+
+[node name="Debug_Heart" parent="Heart_Container" groups=["debug_heart"] instance=ExtResource("2_fls4u")]
+layout_mode = 2
+
+[node name="Debug_Heart2" parent="Heart_Container" groups=["debug_heart"] instance=ExtResource("2_fls4u")]
+layout_mode = 2
+
+[node name="Debug_Heart3" parent="Heart_Container" groups=["debug_heart"] instance=ExtResource("2_fls4u")]
+layout_mode = 2
+
+[node name="Debug_Heart4" parent="Heart_Container" groups=["debug_heart"] instance=ExtResource("2_fls4u")]
+layout_mode = 2
+
+[node name="Debug_Heart5" parent="Heart_Container" groups=["debug_heart"] instance=ExtResource("2_fls4u")]
+layout_mode = 2

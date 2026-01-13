@@ -1,0 +1,113 @@
+[gd_scene load_steps=15 format=3 uid="uid://duwiif8yfulps"]
+
+[ext_resource type="Texture2D" uid="uid://10adk6xne14j" path="res://Assets/kenney-1-bit/Tiles/Transparent/tile_0266.png" id="1_7yebw"]
+[ext_resource type="Script" uid="uid://b5usrebgw2vsb" path="res://scenes/character_body_2d.gd" id="1_ybqel"]
+[ext_resource type="Shader" uid="uid://bblfh4sd1n8hb" path="res://scenes/main_char.gdshader" id="2_0cwr1"]
+[ext_resource type="Texture2D" uid="uid://dq4rvsg75vky6" path="res://Assets/kenney-1-bit/Tiles/Transparent/tile_0260.png" id="2_ybqel"]
+[ext_resource type="Texture2D" uid="uid://bvjmmlvax31oy" path="res://Assets/kenney-1-bit/Tiles/Transparent/tile_0265.png" id="3_steuv"]
+[ext_resource type="Texture2D" uid="uid://bk8nk7w66yn8s" path="res://Assets/kenney-1-bit/Tiles/Transparent/tile_0262.png" id="4_0cwr1"]
+[ext_resource type="Texture2D" uid="uid://b3qqprkhv2uyc" path="res://Assets/kenney-1-bit/Tiles/Transparent/tile_0261.png" id="5_844ho"]
+[ext_resource type="Texture2D" uid="uid://balm6qgeh3yo2" path="res://Assets/kenney-1-bit/Tiles/Transparent/tile_0263.png" id="6_xeop0"]
+[ext_resource type="Texture2D" uid="uid://bf13oj1wu8c5d" path="res://Assets/kenney-1-bit/Tiles/Transparent/tile_0264.png" id="7_qkssf"]
+[ext_resource type="PackedScene" uid="uid://dpgec8ogfkft0" path="res://scenes/grapple_hook.tscn" id="9_steuv"]
+[ext_resource type="Script" uid="uid://dtf7fccaj73vm" path="res://control.gd" id="10_844ho"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_844ho"]
+shader = ExtResource("2_0cwr1")
+shader_parameter/is_flickering = false
+shader_parameter/flicker_speed = 20.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lhayw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_7yebw")
+}],
+"loop": true,
+"name": &"dead",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ybqel")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_steuv")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_0cwr1")
+}],
+"loop": true,
+"name": &"stop",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_844ho")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_xeop0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_qkssf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_xeop0")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 12.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3vum4"]
+radius = 6.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" groups=["player"]]
+collision_layer = 2
+collision_mask = 3
+script = ExtResource("1_ybqel")
+life = 100
+max_life = 100
+speed = 250.0
+acceleration = 0.1
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+material = SubResource("ShaderMaterial_844ho")
+sprite_frames = SubResource("SpriteFrames_lhayw")
+animation = &"stop"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 2)
+shape = SubResource("CircleShape2D_3vum4")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="HUD" type="Control" parent="Camera2D"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("10_844ho")
+metadata/_custom_type_script = "uid://dtf7fccaj73vm"
+
+[node name="grappling_hook" parent="." instance=ExtResource("9_steuv")]
+
+[node name="Inv_Timer" type="Timer" parent="."]
+wait_time = 10.0
+one_shot = true
+
+[node name="flicker_timer" type="Timer" parent="."]
+
+[connection signal="timeout" from="Inv_Timer" to="." method="_on_inv_timer_timeout"]
+[connection signal="timeout" from="flicker_timer" to="." method="_on_flicker_timer_timeout"]

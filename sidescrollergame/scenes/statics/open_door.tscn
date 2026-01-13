@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://brgk7ceye41dk"]
+
+[ext_resource type="Script" uid="uid://dt1to8vahu52n" path="res://scenes/statics/open_door.gd" id="1_rrola"]
+[ext_resource type="Texture2D" uid="uid://cd3gvrs8axfro" path="res://Assets/assets/tile_0058.png" id="1_t234i"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rrola"]
+size = Vector2(16, 16)
+
+[node name="open_door" type="Node2D"]
+script = ExtResource("1_rrola")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_t234i")
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_rrola")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

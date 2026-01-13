@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://chweq7gpyihh1"]
+
+[ext_resource type="Texture2D" uid="uid://c0v4bmj83jqif" path="res://Assets/kenney-1-bit/Tiles/Transparent/tile_0360.png" id="1_7p1mj"]
+[ext_resource type="Script" uid="uid://dgecqlacey8ss" path="res://scenes/enemy.gd" id="1_md0e3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_md0e3"]
+radius = 9.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_7p1mj"]
+radius = 8.06226
+
+[node name="Enemy" type="RigidBody2D"]
+collision_layer = 0
+script = ExtResource("1_md0e3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_7p1mj")
+
+[node name="Detection" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Detection"]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_md0e3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_7p1mj")
+
+[connection signal="body_entered" from="Detection" to="." method="_on_detection_body_entered"]

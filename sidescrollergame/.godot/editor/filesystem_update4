@@ -1,0 +1,4 @@
+res://scenes/main_char.tscn
+res://Tilemap/bg.tres
+res://Tilemap/level.tres
+res://scenes/levels/level_x.tscn

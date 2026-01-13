@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/kenney-1-bit/Tiles/modified/half_heart.png" id="1_2av7b"]
+
+[node name="_TextureRect_2" type="TextureRect"]
+texture = ExtResource("1_2av7b")
+stretch_mode = 5

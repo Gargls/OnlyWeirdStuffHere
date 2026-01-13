@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://d1cjluq3n56s2"]
+
+[ext_resource type="Script" uid="uid://bgbxapl0lnvym" path="res://player_stats.gd" id="1_b0i75"]
+
+[node name="PlayerStats" type="Node"]
+script = ExtResource("1_b0i75")

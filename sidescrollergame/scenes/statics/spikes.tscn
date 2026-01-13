@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://eu00l7jrnl3c"]
+
+[ext_resource type="Texture2D" uid="uid://bcw6yps3m17ji" path="res://Assets/kenney-1-bit/Tiles/Transparent/tile_0122.png" id="1_3vrm7"]
+[ext_resource type="Script" uid="uid://hfgqfqlmqily" path="res://scenes/statics/spikes.gd" id="1_punpt"]
+
+[node name="Spikes" type="Node2D"]
+script = ExtResource("1_punpt")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_3vrm7")
+metadata/_edit_lock_ = true
+
+[node name="Area2D" type="Area2D" parent="."]
+collision_mask = 3
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="Area2D"]
+polygon = PackedVector2Array(-4, 1, 0, 6, 4, 1, 8, 6, 8, 8, -8, 8, -8, 6)
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://ut8yqr3y2pfl"]
+
+[ext_resource type="Script" uid="uid://b8ml22o253jog" path="res://scenes/collectibles/key_orb.gd" id="1_k18uu"]
+[ext_resource type="Texture2D" uid="uid://dnpvt0l8u08et" path="res://Assets/assets/tile_0096.png" id="2_k18uu"]
+
+[node name="key_orb" type="Node2D" groups=["key"]]
+script = ExtResource("1_k18uu")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_k18uu")

@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://bjrliovse1skx"]
+
+[ext_resource type="Texture2D" uid="uid://dw4vk0s12q1ye" path="res://Assets/kenney-1-bit/Tiles/Transparent/tile_0308.png" id="1_d8b5i"]
+
+[node name="Targeting Reticule" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+rotation = -0.785398
+texture = ExtResource("1_d8b5i")

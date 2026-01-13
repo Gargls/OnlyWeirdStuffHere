@@ -1,0 +1,45 @@
+[gd_scene load_steps=4 format=3 uid="uid://dpgec8ogfkft0"]
+
+[ext_resource type="Script" uid="uid://dqol1vitkufdy" path="res://scenes/grapple_hook.gd" id="1_65clx"]
+[ext_resource type="PackedScene" uid="uid://bjrliovse1skx" path="res://scenes/targeting_reticule.tscn" id="2_g1k45"]
+[ext_resource type="Texture2D" uid="uid://b7j8rtatrlf1k" path="res://Assets/kenney-1-bit/Tiles/Transparent/tile_0325.png" id="2_kse8q"]
+
+[node name="grappling_hook" type="Node2D"]
+script = ExtResource("1_65clx")
+strength = 5.0
+
+[node name="ray_right" type="RayCast2D" parent="."]
+
+[node name="ray_left" type="RayCast2D" parent="."]
+
+[node name="ray_center" type="RayCast2D" parent="."]
+
+[node name="Line2D" type="Line2D" parent="."]
+texture_repeat = 2
+points = PackedVector2Array(0, 0, 0, 0)
+texture = ExtResource("2_kse8q")
+texture_mode = 1
+
+[node name="Targeting Reticule" parent="." instance=ExtResource("2_g1k45")]
+
+[node name="Recharge" type="Timer" parent="."]
+wait_time = 2.0
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+offset_left = -20.0
+offset_top = 20.0
+offset_right = 20.0
+offset_bottom = 35.0
+show_percentage = false
+
+[node name="charges" type="Label" parent="."]
+offset_left = -7.0
+offset_top = 15.0
+offset_right = 7.0
+offset_bottom = 38.0
+text = "8"
+horizontal_alignment = 1
+
+[connection signal="timeout" from="Recharge" to="." method="_on_recharge_timeout"]
+
+[editable path="Targeting Reticule"]
