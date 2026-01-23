@@ -1,0 +1,41 @@
+[gd_scene load_steps=9 format=3 uid="uid://4vgc8412ovo3"]
+
+[ext_resource type="Texture2D" uid="uid://c0v4bmj83jqif" path="res://assets/kenney-1-bit/Tiles/Transparent/tile_0360.png" id="1_1r8kc"]
+[ext_resource type="Script" uid="uid://gqni5a2bxlv4" path="res://Player/player_debug.gd" id="1_3n0n0"]
+[ext_resource type="Script" uid="uid://ba1tcoiqg3utf" path="res://Player/terrain_detector.gd" id="3_kljsl"]
+[ext_resource type="Script" uid="uid://dy3ib2ycnkwng" path="res://Player/footsteps.gd" id="4_hm5oc"]
+[ext_resource type="AudioStream" uid="uid://cppjeo82td34" path="res://assets/sounds/Default_Footstep.mp3" id="4_ngmm6"]
+[ext_resource type="AudioStream" uid="uid://ddpbxvl5qrbip" path="res://assets/sounds/Wood_Footstep.mp3" id="5_hm5oc"]
+[ext_resource type="PackedScene" uid="uid://c0jkyhtedu5et" path="res://Player/Tools/grappling_hook.tscn" id="7_2b1yv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3n0n0"]
+radius = 8.062258
+
+[node name="player_debug" type="CharacterBody2D" node_paths=PackedStringArray("terrain_detector", "footsteps_player")]
+script = ExtResource("1_3n0n0")
+terrain_detector = NodePath("Terrain Detector")
+footsteps_player = NodePath("Footsteps")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_1r8kc")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_3n0n0")
+
+[node name="Footsteps" type="AudioStreamPlayer2D" parent="."]
+max_polyphony = 4
+script = ExtResource("4_hm5oc")
+metal_sound = ExtResource("4_ngmm6")
+default_sound = ExtResource("4_ngmm6")
+wood_sound = ExtResource("5_hm5oc")
+
+[node name="Terrain Detector" type="RayCast2D" parent="."]
+target_position = Vector2(0, 14.5)
+script = ExtResource("3_kljsl")
+
+[node name="Grappling Hook" parent="." instance=ExtResource("7_2b1yv")]
+position = Vector2(0, 1)
+ray_offset = 0.0

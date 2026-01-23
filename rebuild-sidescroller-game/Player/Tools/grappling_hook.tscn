@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3 uid="uid://c0jkyhtedu5et"]
+
+[ext_resource type="Script" uid="uid://baw2qgag6873j" path="res://Player/Tools/grappling_hook.gd" id="1_3dty8"]
+[ext_resource type="Texture2D" uid="uid://c7x8lumsaakt4" path="res://assets/kenney-1-bit/Tiles/Transparent/tile_0288.png" id="2_esohm"]
+
+[node name="Grappling Hook" type="Node2D" node_paths=PackedStringArray("targeting_reticule")]
+script = ExtResource("1_3dty8")
+targeting_reticule = NodePath("Targeting Reticule")
+
+[node name="Targeting Reticule" type="Sprite2D" parent="."]
+texture_filter = 1
+rotation = 0.7853982
+texture = ExtResource("2_esohm")
+
+[node name="Line2D" type="Line2D" parent="."]
+
+[node name="Ray_Group" type="Node" parent="."]
+
+[node name="Ray_Center" type="RayCast2D" parent="Ray_Group"]
+
+[node name="Ray_left" type="RayCast2D" parent="Ray_Group"]
+
+[node name="Ray_right" type="RayCast2D" parent="Ray_Group"]
